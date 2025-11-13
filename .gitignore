@@ -1,0 +1,11 @@
+# Local files
+.DS_Store
+.env
+.idea/
+.vscode/
+node_modules/
+dist/
+.terraform/
+/tmp/
+*.log
+kubeconfig

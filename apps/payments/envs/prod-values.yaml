@@ -1,0 +1,8 @@
+replicaCount: 3
+image:
+  tag: "1.0.0"
+env: "production"
+logLevel: "info"
+config:
+  paymentGatewayUrl: "https://payments.example.com"
+  currency: "INR"

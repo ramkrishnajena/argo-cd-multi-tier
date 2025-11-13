@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: frontend-staging
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/your-org/gitops-root'
+    targetRevision: HEAD
+    path: 'apps/frontend/chart'
+    helm:
+      valueFiles:
+        - '../envs/staging-values.yaml'
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: frontend-staging
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

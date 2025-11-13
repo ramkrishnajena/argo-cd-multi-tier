@@ -1,0 +1,22 @@
+replicaCount: 1
+
+image:
+  repository: ghcr.io/your-org/payments
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+env: "development"
+logLevel: "info"
+
+config:
+  paymentGatewayUrl: "https://sandbox.payments.example.com"
+  currency: "INR"
+
+resources: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}
